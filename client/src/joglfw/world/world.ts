@@ -1,15 +1,16 @@
-import { Entity } from "./entity";
+import { AABBGeneratorInterface, BSPConfig, BSPTree } from "../../bsp/bsp-tree";
+import { isDestructable } from "../../entities/destructable";
+import { physWorld } from "../../physics/physics";
+import { checkGLError } from "../glcontext";
+import { AABB } from "../math/aabb";
+import { Vector } from "../math/vector";
 import { RenderContext } from "../render/render-context";
 import { IRenderable, isRenderable } from "../render/renderable";
-import { isUpdatable, IUpdatable } from "./updateable";
-import { checkGLError } from "../glcontext";
-import { Event } from "../utils/event";
-import { assert } from "../utils/assert";
-import { physWorld } from "../../physics/physics";
-import { Vector } from "../math/vector";
 import { ShapeRenderer } from "../render/shape-renderer";
-import { isDestructable } from "../../entities/destructable";
-import { AABB } from "../math/aabb";
+import { assert } from "../utils/assert";
+import { Event } from "../utils/event";
+import { Entity } from "./entity";
+import { IUpdatable, isUpdatable } from "./updateable";
 
 export class WorldConfig {
 	/** set to true to disable propagation of user events */
@@ -164,6 +165,7 @@ export class World implements IRenderable, IUpdatable {
 		if (isUpdatable(e)) {
 			this.entsToUpdate_.push(e);
 		}
+		this.bspTree...;
 		e["handleAddedToWorld"]();
 		this.onEntityAdded.trigger(e);
 	}
@@ -217,9 +219,24 @@ export class World implements IRenderable, IUpdatable {
 	private frameNumber_ = 0;
 	private resetting_ = false;
 	private static globals: { [className: string]: unknown } = {};
+	private bspConfig: BSPConfig = {
+		dynamic: true,
+		maxDepth: new Vector(20, 20, 20),
+		minCellSize: new Vector(2, 2, 2),
+		minObjects: 5,
+		targetVolume: this.getExtentVolumeAABB(),
+	};
+	private bspTree = new BSPTree<Entity>(this.bspConfig, new EntityAABBGenerator());
 
 	private mapUserEvents_: Record<string, Event<(param: number) => void>> = {};
 	// std::unordered_map<std::type_index, void*> userGlobals_;
+
+	private getExtentVolumeAABB(): AABB {
+		return new AABB(
+			new Vector(this.config_.extent_Xn, this.config_.extent_Yn, this.config_.extent_Zn),
+			new Vector(this.config_.extent_Xp, this.config_.extent_Yp, this.config_.extent_Zp),
+		);
+	}
 
 	private filterEntities(ents: Entity[], filters?: EntityFilterOptions): Entity[] {
 		return ents.filter((e) => {
@@ -237,5 +254,11 @@ export class World implements IRenderable, IUpdatable {
 			}
 			return true;
 		});
+	}
+}
+
+class EntityAABBGenerator implements AABBGeneratorInterface<Entity> {
+	getAABB(e: Entity): AABB {
+		// todo
 	}
 }

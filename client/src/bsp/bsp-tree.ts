@@ -123,9 +123,13 @@ export class BSPNode<ObjectType> {
  */
 export class BSPTree<ObjectType> {
 	/** The aabbGenerator object must exist throughout the lifetime of this BSPTree; the caller is responsible for this. */
-	constructor(config: BSPConfig, aabbGenerator: AABBGeneratorInterface<ObjectType>, objects: ObjectType[]) {
+	constructor(config: BSPConfig, aabbGenerator: AABBGeneratorInterface<ObjectType>, objects: ObjectType[] = []) {
 		if (config.dynamic) {
 			throw new Error("Dynamic BSP tree not yet implemented");
+		} else {
+			if (objects.length == 0) {
+				throw new Error("No objects provided");
+			}
 		}
 		let rootAABB: AABB;
 		if (config.targetVolume.isEmpty()) {
