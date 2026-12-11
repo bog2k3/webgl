@@ -13,7 +13,7 @@ export class ShaderSkybox extends ShaderProgram {
 
 	override load(): Promise<boolean> {
 		if (this.isValid()) {
-			return; // already loaded
+			return Promise.resolve(true); // already loaded
 		}
 		return super.load("data/shaders/skybox.vert", "data/shaders/skybox.frag");
 	}

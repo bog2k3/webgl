@@ -9,23 +9,23 @@ import { bullet2Quat, bullet2Vec, quat2Bullet, vec2Bullet } from "./functions";
 import { physWorld } from "./physics";
 
 export class ContactPoint {
-	worldPointOnThis: Vector;
-	worldPointOnOther: Vector;
-	worldNormalOnOther: Vector;
+	worldPointOnThis!: Vector;
+	worldPointOnOther!: Vector;
+	worldNormalOnOther!: Vector;
 }
 
 export class CollisionEvent {
-	thisObj: Ammo.btCollisionObject;
-	otherObj: Ammo.btCollisionObject;
-	thisMeta: PhysBodyProxy;
-	otherMeta: PhysBodyProxy;
+	thisObj!: Ammo.btCollisionObject;
+	otherObj!: Ammo.btCollisionObject;
+	thisMeta!: PhysBodyProxy;
+	otherMeta!: PhysBodyProxy;
 	static readonly maxNumberContacts = 4;
 	contacts: ContactPoint[] = [];
 }
 
 // construction config for physics body
 export class PhysBodyConfig {
-	shape: Ammo.btCollisionShape;
+	shape!: Ammo.btCollisionShape;
 	// averageRadius: number;
 	mass = 1.0;
 	friction = 0.5;

@@ -4,6 +4,6 @@ export interface IRenderable {
 	render(context: RenderContext): void;
 }
 
-export function isRenderable(x): x is IRenderable {
-	return "render" in x;
+export function isRenderable(x: any): x is IRenderable {
+	return x && typeof x.render === "function";
 }

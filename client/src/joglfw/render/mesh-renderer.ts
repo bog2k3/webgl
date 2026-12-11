@@ -87,12 +87,12 @@ export class MeshRenderer implements IGLResource {
 	// ------------- PRIVATE AREA ------------------- //
 	protected constructor() {}
 
-	private meshShaderProgram: WebGLProgram;
+	private meshShaderProgram: WebGLProgram  | null= null;
 	private indexPos = 0;
 	private indexNorm = 0;
 	private indexUV1 = 0;
 	private indexColor = 0;
-	private indexMatWVP: WebGLUniformLocation;
+	private indexMatWVP: WebGLUniformLocation | null = null;
 
 	private async initialize(): Promise<void> {
 		await Shaders.createProgram(

@@ -4,7 +4,7 @@ type NetworkEntityCreatedDTO = {
 };
 
 export type CNetworkEntityCreatedDTO = NetworkEntityCreatedDTO & {
-	interimNetworkId: number;
+	interimNetworkId?: number;
 };
 
 export type SNetworkEntityCreatedDTO = NetworkEntityCreatedDTO & {

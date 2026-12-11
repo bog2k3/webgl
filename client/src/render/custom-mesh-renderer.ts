@@ -117,20 +117,20 @@ export class CustomMeshRenderer extends MeshRenderer {
 }
 
 class CustomMeshRenderData {
-	shaderProgram_: ShaderProgram;
-	iPos: number;
-	iNorm: number;
-	iUV: number;
-	iColor: number;
-	imPV: WebGLUniformLocation;
-	imW: WebGLUniformLocation;
+	shaderProgram_!: ShaderProgram;
+	iPos!: number;
+	iNorm!: number;
+	iUV!: number;
+	iColor!: number;
+	imPV!: WebGLUniformLocation;
+	imW!: WebGLUniformLocation;
 
-	iEyePos: WebGLUniformLocation;
-	iSubspace: WebGLUniformLocation;
-	ibRefraction: WebGLUniformLocation;
-	ibReflection: WebGLUniformLocation;
-	iTime: WebGLUniformLocation;
-	iTexWaterNorm: WebGLUniformLocation;
+	iEyePos!: WebGLUniformLocation;
+	iSubspace!: WebGLUniformLocation;
+	ibRefraction!: WebGLUniformLocation;
+	ibReflection!: WebGLUniformLocation;
+	iTime!: WebGLUniformLocation;
+	iTexWaterNorm!: WebGLUniformLocation;
 
-	waterNormalTex: WebGLTexture;
+	waterNormalTex!: WebGLTexture;
 }

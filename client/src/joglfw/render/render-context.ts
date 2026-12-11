@@ -3,10 +3,10 @@ import { Viewport } from "./viewport";
 
 export class RenderContext {
 	/** Don't alter this directly, instead use setActiveViewport() */
-	activeViewport: Viewport | null;
+	activeViewport: Viewport | null = null;
 
-	activeCamera(): Camera {
-		return this.activeViewport?.camera();
+	activeCamera(): Camera | null {
+		return this.activeViewport?.camera() ?? null;
 	}
 
 	setActiveViewport(viewport: Viewport): void {

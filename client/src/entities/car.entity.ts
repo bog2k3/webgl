@@ -403,7 +403,7 @@ export class Car extends CustomEntity implements IUpdatable, IRenderable, INetwo
 		spring.setLinearLowerLimit(new Ammo.btVector3(0, 0, 0));
 		spring.setLinearUpperLimit(new Ammo.btVector3(0, Car.WHEEL_SUSPENSION_TRAVEL, 0));
 		spring.setEquilibriumPoint();
-		spring.setBreakingImpulseThreshold(500);
+		spring.setBreakingImpulseThreshold(1000);
 		physWorld.addConstraint(spring);
 		this.constraints.push(spring);
 

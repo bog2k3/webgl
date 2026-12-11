@@ -5,7 +5,7 @@ import { GUI } from "./gui";
 import { rand, randi } from "./joglfw/utils/random";
 import { WebSock } from "./network/websock";
 
-let gameConfig: TerrainConfig = null;
+let gameConfig: TerrainConfig | null = null;
 
 export function terrainConfigReceived(cfg: TerrainConfig): void {
 	if (cfg === null) {
@@ -39,13 +39,16 @@ export async function startTerrainConfig(isMaster: boolean): Promise<void> {
 	GUI.displayView(GUI.Views.Loading, false);
 }
 
-let paramTimeout = null;
+let paramTimeout: NodeJS.Timeout | null = null;
 export function terrainParamChanged(param: string, value: number): void {
 	if (paramTimeout) {
 		clearTimeout(paramTimeout);
 	}
 	// debounce
 	paramTimeout = setTimeout(() => {
+		if (!gameConfig) {
+			return;
+		}
 		console.log(`PARAM ${param} = ${value}`);
 		switch (param) {
 			case "seed":

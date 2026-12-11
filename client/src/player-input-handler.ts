@@ -29,11 +29,11 @@ export enum InputDeviceType {
 export class KeyBindingDescriptor {
 	device = InputDeviceType.None;
 	/** keycode or button id or axis id, depending on device and analog option */
-	code: number | string;
+	code: number | string = 0;
 	/** if true, code refers to an analog axis instead of a button */
 	analog = false;
 
-	constructor(data?: Partial<KeyBindingDescriptor>) {
+	constructor(data?: KeyBindingDescriptor) {
 		if (data) {
 			Object.assign(this, data);
 		}

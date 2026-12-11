@@ -3,7 +3,8 @@ import { ShaderTerrain } from "./shader-terrain";
 
 export class ShaderTerrainPreview extends ShaderTerrain {
 	async load(): Promise<boolean> {
-		if (this.isValid()) return; // already loaded
+		if (this.isValid()) 
+			return true; // already loaded
 
 		if (
 			!(await ShaderProgram.prototype.load.call(

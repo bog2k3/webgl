@@ -10,10 +10,13 @@
 		"sourceMap": true,
 		"outDir": "./build",
 		"rootDir": "./src",
-		"baseUrl": "./node_modules",
-		"moduleResolution": "node",
+		// "baseUrl": "./node_modules",
+		// "moduleResolution": "node",
 		"incremental": true,
-		"typeRoots": ["node_modules/ammojs-typed/ammo/ambient"],
+		"typeRoots": [
+			"./node_modules/@types",
+			"node_modules/ammojs-typed/ammo/ambient"
+		],
 		"types": ["node"]
 	},
 	"include": ["src/**/*"],

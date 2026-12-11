@@ -6,8 +6,8 @@ import { buildPhysDebugDrawer, PhysDebugDrawModes } from "./phys-debug-drawer";
  * https://raw.githubusercontent.com/bulletphysics/bullet3/master/docs/Bullet_User_Manual.pdf
  */
 
-export let physWorld: Ammo.btDiscreteDynamicsWorld = null;
-let debugDrawer: Ammo.DebugDrawer = null;
+export let physWorld: Ammo.btDiscreteDynamicsWorld = null as unknown as Ammo.btDiscreteDynamicsWorld;
+let debugDrawer: Ammo.DebugDrawer | null = null;
 
 export async function initPhysics(): Promise<void> {
 	await Ammo(Ammo);
@@ -27,7 +27,7 @@ export async function initPhysics(): Promise<void> {
 
 export function setPhysicsDebugDrawer(debugDrawer_: Ammo.btIDebugDraw | null): void {
 	debugDrawer = debugDrawer_;
-	physWorld.setDebugDrawer(debugDrawer);
+	physWorld.setDebugDrawer(debugDrawer!);
 }
 
 export function setPhysicsDebugDrawMode(mode: PhysDebugDrawModes & number) {

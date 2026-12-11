@@ -11,7 +11,7 @@ import { assert } from "../utils/assert";
 export class FrameBufferDescriptor {
 	width = 256;
 	height = 256;
-	format = gl.RGB;
+	format: number = gl.RGB;
 	multisamples = 0;
 	requireDepthBuffer = false;
 
@@ -70,23 +70,23 @@ export class FrameBuffer implements IGLResource {
 	}
 
 	framebuffer(): WebGLFramebuffer {
-		assert(this.created_, "this is an invalid framebuffer");
-		return this.framebuffer_;
+		assert(this.created_ && this.framebuffer_ != null, "this is an invalid framebuffer");
+		return this.framebuffer_!;
 	}
 
 	fbTexture(): WebGLTexture {
-		assert(this.created_, "this is an invalid framebuffer");
-		return this.fbTexture_;
+		assert(this.created_ && this.fbTexture_ != null, "this is an invalid framebuffer");
+		return this.fbTexture_!;
 	}
 
 	fbRenderbuffer(): WebGLRenderbuffer {
-		assert(this.created_, "this is an invalid framebuffer");
-		return this.fbRenderbuffer_;
+		assert(this.created_ && this.fbRenderbuffer_ != null, "this is an invalid framebuffer");
+		return this.fbRenderbuffer_!;
 	}
 
 	depthRenderbuffer(): WebGLRenderbuffer {
-		assert(this.created_, "this is an invalid framebuffer");
-		return this.depthRenderbuffer_;
+		assert(this.created_ && this.depthRenderbuffer_ != null, "this is an invalid framebuffer");
+		return this.depthRenderbuffer_!;
 	}
 
 	// tries to create the OpenGL framebuffer resources; returns true on success and makes this object a valid framebuffer,
@@ -235,23 +235,23 @@ export class FrameBuffer implements IGLResource {
 		assert(this.created_, "Framebuffer::destroy(): Attempting to destroy already destroyed Framebuffer");
 		assert(!this.active_, "Attempting to destroy a framebuffer which is currently active. Unbind it first");
 
-		if (this.fbTexture_ > 0) gl.deleteTexture(this.fbTexture_);
-		if (this.fbRenderbuffer_) gl.deleteRenderbuffer(this.fbRenderbuffer_);
-		if (this.depthRenderbuffer_) gl.deleteRenderbuffer(this.depthRenderbuffer_);
+		if (this.fbTexture_ != null) gl.deleteTexture(this.fbTexture_);
+		if (this.fbRenderbuffer_ != null) gl.deleteRenderbuffer(this.fbRenderbuffer_);
+		if (this.depthRenderbuffer_ != null) gl.deleteRenderbuffer(this.depthRenderbuffer_);
 		gl.deleteFramebuffer(this.framebuffer_);
 
-		this.depthRenderbuffer_ = 0;
-		this.fbRenderbuffer_ = 0;
-		this.fbTexture_ = 0;
-		this.framebuffer_ = 0;
+		this.depthRenderbuffer_ = null;
+		this.fbRenderbuffer_ = null;
+		this.fbTexture_ = null;
+		this.framebuffer_ = null;
 		this.created_ = false;
 	}
 
 	// ------------------------ PRIVATE AREA ------------------------------- //
-	private framebuffer_: WebGLFramebuffer;
-	private fbTexture_: WebGLTexture;
-	private fbRenderbuffer_: WebGLRenderbuffer;
-	private depthRenderbuffer_: WebGLRenderbuffer;
+	private framebuffer_: WebGLFramebuffer | null = null;
+	private fbTexture_: WebGLTexture | null = null;
+	private fbRenderbuffer_: WebGLRenderbuffer | null = null;
+	private depthRenderbuffer_: WebGLRenderbuffer | null = null;
 
 	private created_ = false;
 	private active_ = false;

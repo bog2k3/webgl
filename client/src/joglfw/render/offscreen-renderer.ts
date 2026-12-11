@@ -20,7 +20,7 @@ export class OffscreenRenderer implements IGLResource {
 	}
 
 	release() {
-		this.data_.release();
+		this.data_?.release();
 	}
 
 	// set everything up for off-screen rendering
@@ -74,14 +74,14 @@ export class OffscreenRenderer implements IGLResource {
 
 	// ------------------------ PRIVATE AREA ------------------------------- //
 
-	data_: OffscreenRendererData = null;
+	data_!: OffscreenRendererData;
 }
 
 class OffscreenRendererData implements IGLResource {
 	renderContext: RenderContext;
 	viewport: Viewport;
 
-	framebuffer: FrameBuffer;
+	framebuffer = new FrameBuffer();
 
 	offscreenActive = false;
 
@@ -92,7 +92,6 @@ class OffscreenRendererData implements IGLResource {
 	}
 
 	release(): void {
-		this.framebuffer.release();
-		this.framebuffer = null;
+		this.framebuffer?.release();
 	}
 }

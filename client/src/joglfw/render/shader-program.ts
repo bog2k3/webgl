@@ -128,7 +128,7 @@ export class ShaderProgram implements IGLResource {
 
 	// --------------------- PRIVATE AREA ------------------------ //
 
-	private program: WebGLProgram = null;
+	private program: WebGLProgram | null = null;
 	private uniformPackProxies: UniformPackProxy[] = [];
 	private vertexAttribs: VertexAttribDescriptor[] = [];
 

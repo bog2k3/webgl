@@ -16,7 +16,7 @@ export class ShaderWater extends ShaderProgram {
 
 	async load(): Promise<boolean> {
 		if (this.isValid()) {
-			return; // already loaded
+			return true; // already loaded
 		}
 
 		if (!(await super.load("data/shaders/water.vert", "data/shaders/water.frag"))) {

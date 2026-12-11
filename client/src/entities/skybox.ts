@@ -41,7 +41,7 @@ export class SkyBox extends Entity implements IRenderable, IGLResource {
 		this.clear();
 		this.renderData.shaderProgram.onProgramReloaded.remove(this.renderData.reloadHandler);
 		this.renderData.screenQuad.release();
-		this.renderData = null;
+		this.renderData = null as unknown as SkyBoxRenderData;
 	}
 
 	render(context: RenderContext): void {
@@ -53,7 +53,9 @@ export class SkyBox extends Entity implements IRenderable, IGLResource {
 		gl.depthMask(false); // disable depth buffer writing
 
 		this.renderData.shaderProgram.uniforms().setSkyboxSampler(0);
-		this.renderData.shaderProgram.uniforms().setMatVPInverse(context.activeCamera().matViewProj().inverse());
+		if (context.activeCamera() != null) {
+			this.renderData.shaderProgram.uniforms().setMatVPInverse(context.activeCamera().matViewProj().inverse());
+		}
 		this.renderData.shaderProgram.begin();
 		gl.activeTexture(gl.TEXTURE0);
 		gl.bindTexture(gl.TEXTURE_CUBE_MAP, this.renderData.texture);
@@ -109,13 +111,13 @@ export class SkyBox extends Entity implements IRenderable, IGLResource {
 
 	private clear(): void {
 		if (this.renderData.texture) gl.deleteTexture(this.renderData.texture);
-		this.renderData.texture = null;
+		this.renderData.texture = null as unknown as WebGLTexture;
 	}
 }
 
 class SkyBoxRenderData {
-	screenQuad: Mesh;
-	shaderProgram: ShaderSkybox;
-	reloadHandler: number;
-	texture: WebGLTexture;
+	screenQuad!: Mesh;
+	shaderProgram!: ShaderSkybox;
+	reloadHandler!: number;
+	texture!: WebGLTexture;
 }

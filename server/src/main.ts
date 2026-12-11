@@ -59,7 +59,7 @@ const clients: { [id: string]: Client } = {};
 const messageHandlers: { [msg in SocketMessage]?: (socket: Socket, payload: any) => void } = {};
 
 let mapConfig: any = null;
-let masterConfigurerId: string = null;
+let masterConfigurerId: string | null = null;
 
 function setupSocket(socket: Socket): void {
 	socket.on("disconnect", (reason) => {
@@ -135,7 +135,15 @@ function buildPlayerList(): SPlayerInfo[] {
 	}));
 }
 
+function isValidSocketMessage(message: string): message is SocketMessage {
+	return Object.values(SocketMessage).includes(message as SocketMessage);
+}
+
 function handleClientMessage(socket: Socket, message: string, payload: any): boolean {
+	if (!isValidSocketMessage(message)) {
+		console.error(`Invalid message received from client ${socket.id}:`, message);
+		return false;
+	}
 	if (message === SocketMessage.C_IDENTIFY) {
 		if (clients[socket.id]) {
 			console.warn(`Client ${socket.id} is already identified, ignoring IDENTIFY message.`);
@@ -171,7 +179,8 @@ function clientNameExists(name: string): boolean {
 
 // ----------------------- MESSAGE HANDLERS BELOW ---------------------------------- //
 
-function handleReqStartConfig(socket: Socket, payload: never): void {
+function handleReqStartConfig(socket: Socket, payload: any): void {
+	void payload; // unused
 	if (masterConfigurerId) {
 		socket.send(SocketMessage.S_START_CONFIG_SLAVE);
 		console.log(`${clients[socket.id].name} Request to configure denied: SLAVE`);
@@ -197,7 +206,8 @@ function handleMapConfig(socket: Socket, payload: any): void {
 	}
 }
 
-function handleReqStartGame(socket: Socket, payload: never): void {
+function handleReqStartGame(socket: Socket, payload: any): void {
+	void payload; // unused
 	if (socket.id === masterConfigurerId) {
 		broadcastMessage(SocketMessage.S_START_GAME, null);
 		masterConfigurerId = null;
